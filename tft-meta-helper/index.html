@@ -20,6 +20,7 @@
 <meta name="twitter:title" content="마의연 브론즈 탈출 프로젝트">
 <meta name="twitter:description" content="시즌19(19.1b) 기물·재료템 찍으면 바로 나오는 최적 덱 방향 가이드">
 <meta name="twitter:image" content="https://jinyou1129-bit.github.io/tft-meta-helper/og-image.jpg">
+
 <style>
   :root {
     --bg: #f6f3eb;
@@ -202,6 +203,56 @@
     background: var(--gold);
     color: #fff;
     border-color: var(--gold);
+  }
+  /* 챔피언 초상화 칩 (원클릭 얼굴 선택) */
+  .chip.champ-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 5px 11px 5px 5px;
+    border-radius: 999px;
+    line-height: 1.15;
+    text-align: left;
+  }
+  .chip.champ-chip .champ-ico,
+  .chip.champ-chip .champ-badge {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+  .chip.champ-chip .champ-ico {
+    display: block;
+    object-fit: cover;
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  }
+  .chip.champ-chip .champ-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(140deg, #f2c14e 0%, #b8860b 55%, #7a4b0e 100%);
+    border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  }
+  .chip.champ-chip .champ-name { white-space: nowrap; }
+  .chip.champ-chip.selected .champ-ico,
+  .chip.champ-chip.selected .champ-badge {
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  }
+  @media (max-width: 380px) {
+    .chip.champ-chip {
+      gap: 6px;
+      padding: 4px 9px 4px 4px;
+      font-size: 11.5px;
+    }
   }
 
   .guide-header {
@@ -475,7 +526,7 @@
         <button class="reset-btn" id="clearPivot">새 판 초기화</button>
       </div>
 
-      <div class="sub-label">1. 지금 가지고 있는 기물 (여러 개 선택 가능)</div>
+      <div class="sub-label">1. 지금 가지고 있는 기물 (얼굴 보고 여러 개 선택 가능)</div>
       <div class="chip-grid" id="champChips"></div>
 
       <div class="sub-label">2. 지금 뜬 재료 아이템 (초밥·크립 기준)</div>
@@ -560,6 +611,26 @@ const CHAMPS = [
   '아리', '멜', '제리', '문도 박사', '진', '쓰레쉬', '베인', '징크스',
   '가렌', '레오나', '갈리오', '브라움', '자크', '스미치'
 ];
+
+// 라이엇 Data Dragon 공식 초상화 (icons/{key}.jpg, 64x64). 없는 기물은 컬러 배지로 대체
+const CHAMP_ICONS = {
+  '니코': 'neeko', '릴리아': 'lillia', '조이': 'zoe', '레나타': 'renata', '나서스': 'nasus',
+  '유나라': 'yunara', '나르': 'gnar', '직스': 'ziggs', '비에고': 'viego', '드레이븐': 'draven',
+  '잭스': 'jax', '아무무': 'amumu', '브라이어': 'briar', '아리': 'ahri', '멜': 'mel',
+  '제리': 'zeri', '문도 박사': 'drmundo', '진': 'jhin', '쓰레쉬': 'thresh', '베인': 'vayne',
+  '징크스': 'jinx', '가렌': 'garen', '레오나': 'leona', '갈리오': 'galio', '브라움': 'braum',
+  '자크': 'zac'
+};
+
+function champChipHTML(ch) {
+  const key = CHAMP_ICONS[ch];
+  const on = isSel('champ_', ch);
+  const badge = `<span class="champ-badge" aria-hidden="true" style="display:${key ? 'none' : 'flex'};">${ch.replace(/\s/g, '').slice(0, 1)}</span>`;
+  const img = key
+    ? `<img class="champ-ico" src="icons/${key}.jpg" alt="" width="26" height="26" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">`
+    : '';
+  return `<button class="chip champ-chip ${on ? 'selected' : ''}" data-champ="${ch}" aria-pressed="${on}">${img}${badge}<span class="champ-name">${ch}</span></button>`;
+}
 
 const ITEMS = ['대검', '곡궁', '쓸큰지', '여눈', '장갑', '조끼', '망토', '허리띠'];
 
@@ -764,9 +835,7 @@ function togglePin(id) {
 
 function renderPickers() {
   const cBox = document.getElementById('champChips');
-  cBox.innerHTML = CHAMPS.map(ch =>
-    `<button class="chip ${isSel('champ_', ch) ? 'selected' : ''}" data-champ="${ch}">${ch}</button>`
-  ).join('');
+  cBox.innerHTML = CHAMPS.map(champChipHTML).join('');
   cBox.querySelectorAll('[data-champ]').forEach(el => {
     el.addEventListener('click', () => {
       toggleSel('champ_', el.dataset.champ);
