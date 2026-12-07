@@ -631,8 +631,8 @@ function renderPickers() {
   }));
 }
 
-function lineupHTML(comp, owned) {
-  return `<div class="lineup ${owned.length ? 'has-owned' : ''}">` + comp.champs.map(n => {
+function lineupHTML(comp, owned, dim) {
+  return `<div class="lineup ${dim && owned.length ? 'has-owned' : ''}">` + comp.champs.map(n => {
     const c = BY_NAME[n];
     const key = c && c.i;
     const inner = key
@@ -646,7 +646,7 @@ function boardShort(n) {
   return n.replace(' K/DA', '').replace(' True Damage', '').split(' ')[0].slice(0, 2);
 }
 
-function boardHTML(comp, owned) {
+function boardHTML(comp, owned, dim) {
   const b = comp.board;
   if (!b) return '';
   const own = owned || [];
@@ -671,7 +671,7 @@ function boardHTML(comp, owned) {
       }
     }
   }
-  return `<div class="board-wrap"><div class="board ${own.length ? 'has-owned' : ''}">${cells}</div>`
+  return `<div class="board-wrap"><div class="board ${dim && own.length ? 'has-owned' : ''}">${cells}</div>`
     + `<div class="board-tip"><strong>배치 팁</strong> ${b.tip}</div></div>`;
 }
 
@@ -733,8 +733,8 @@ function renderPivot() {
         </div>
         <div class="why-box"><strong>추천 근거:</strong> ${reasons.join(' / ')}</div>
         <div class="trait-row">${c.traits.map(t => `<span class="trait-chip">${t}</span>`).join('')}</div>
-        ${lineupHTML(c, owned)}
-        ${boardHTML(c, owned)}
+        ${lineupHTML(c, owned, true)}
+        ${boardHTML(c, owned, true)}
         ${augLineHTML(c)}
         <div class="trigger">🧭 당장 할 일: ${c.nextStep}</div>
         <ul class="meta-list">
@@ -771,8 +771,8 @@ function renderComps() {
           <button class="pin-btn ${pinned ? 'pinned' : ''}" data-pin="${c.id}">${pinned ? '⭐ 고정됨' : '☆ 고정'}</button>
         </div>
         <div class="trait-row">${c.traits.map(t => `<span class="trait-chip">${t}</span>`).join('')}</div>
-        ${lineupHTML(c, owned)}
-        ${boardHTML(c, owned)}
+        ${lineupHTML(c, owned, false)}
+        ${boardHTML(c, owned, false)}
         ${augLineHTML(c)}
         <div class="trigger">👉 ${c.trigger}</div>
         <ul class="meta-list">
