@@ -286,7 +286,7 @@
     box-shadow: 0 2px 8px color-mix(in srgb, var(--match) 40%, transparent);
   }
   /* 보유 기물은 또렷하게, 아직 없는 기물은 흐리게 */
-  .lineup.has-owned .lu:not(.lu-on) { opacity: .32; filter: grayscale(1); }
+  .lineup.has-owned .lu:not(.lu-on) { opacity: .5; filter: grayscale(.85); }
   .lineup.has-owned .lu.lu-on img,
   .lineup.has-owned .lu.lu-on .mini-badge { border-color: var(--pin); box-shadow: 0 0 0 2px var(--gold-bg); }
   .lineup.has-owned .lu.lu-on::after { background: var(--pin); width: 9px; height: 9px; }
@@ -304,7 +304,7 @@
   }
   .board-lbl { font-size: 8.5px; font-weight: 800; color: var(--muted); display: flex; align-items: center; justify-content: center; }
   .bd {
-    position: relative; height: 21px; border-radius: 4px;
+    position: relative; aspect-ratio: 1.4; border-radius: 4px;
     border: 2px solid color-mix(in srgb, var(--border) 90%, transparent);
     background: var(--surface); overflow: hidden;
     display: flex; align-items: center; justify-content: center;
@@ -318,7 +318,7 @@
   .bd.r-support { border-color: #2f9e44; }
   .bd.r-ap { border-color: #9b4de0; }
   .bd.r-carry { border-color: var(--c7); }
-  .board.has-owned .bd:not(.own):not(.bd-off):not(.bd-vac) { filter: grayscale(1); opacity: .34; }
+  .board.has-owned .bd:not(.own):not(.bd-off):not(.bd-vac) { filter: grayscale(.9); opacity: .52; }
   .bd.txt { background: var(--surface-2); font-size: 8.5px; }
   .bd.own { border-color: var(--pin); box-shadow: 0 0 0 1px var(--pin); }
   .bd.own::after {
@@ -391,7 +391,7 @@
   <div class="header">
     <div class="title-box">
       <h1>♟️ 마의연 브론즈 탈출 프로젝트 <span class="patch-badge">19.1b</span></h1>
-      <p class="subtitle">시즌19 전체 기물 94종 · 얼굴만 찍으면 바로 갈 덱 방향을 잡아드려요</p>
+      <p class="subtitle">시즌19 전체 기물 94종 · 얼굴·템만 찍으면 배치판·증강까지 바로</p>
     </div>
   </div>
 
