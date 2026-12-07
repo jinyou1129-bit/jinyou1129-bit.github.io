@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>롤체 시즌19 족보 도우미</title>
+<style>
+  :root {
+    --bg: #f6f3eb;
+    --surface: #ffffff;
+    --surface-2: #ede7d9;
+    --ink: #1a1b22;
+    --muted: #5d5f6b;
+    --border: #ddd5c3;
+    --gold: #a8761c;
+    --gold-bg: #fdf4df;
+    --s-tier: #c93b2b;
+    --s-bg: #fdeceb;
+    --a-tier: #1d63b8;
+    --a-bg: #eaf2fd;
+    --teal: #0f766e;
+    --teal-bg: #e6f6f4;
+    --pin: #d97706;
+    --pin-bg: #fef3c7;
+    --shadow: 0 2px 10px rgba(26, 27, 34, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1219;
+      --surface: #171c26;
+      --surface-2: #202736;
+      --ink: #eef1f7;
+      --muted: #98a2b3;
+      --border: #2a3345;
+      --gold: #eab354;
+      --gold-bg: rgba(234, 179, 84, 0.14);
+      --s-tier: #ff6b5b;
+      --s-bg: rgba(255, 107, 91, 0.16);
+      --a-tier: #60a5fa;
+      --a-bg: rgba(96, 165, 250, 0.16);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(45, 212, 191, 0.14);
+      --pin: #fbbf24;
+      --pin-bg: rgba(251, 191, 36, 0.16);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .title-box h1 {
+    margin: 0;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .patch-badge {
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--gold-bg);
+    color: var(--gold);
+    border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  }
+  .subtitle {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .mode-tabs {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+    min-width: 0;
+  }
+  .mode-btn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mode-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .filter-section {
+    margin-top: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: var(--shadow);
+  }
+  .filter-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .reset-link {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 11.5px;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+  }
+
+  .pinned-bar {
+    margin-top: 10px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--pin);
+    background: var(--pin-bg);
+    padding: 8px 11px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  .pinned-bar.show { display: flex; }
+
+  .deck-grid {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 700px) {
+    .deck-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: border-color 0.15s ease;
+  }
+  .card.is-pinned {
+    border-color: var(--pin);
+    box-shadow: 0 0 0 1px var(--pin), var(--shadow);
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .tier {
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .tier-S { background: var(--s-bg); color: var(--s-tier); }
+  .tier-A { background: var(--a-bg); color: var(--a-tier); }
+  .comp-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .comp-style {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .pin-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pin-btn.pinned {
+    background: var(--pin-bg);
+    color: var(--pin);
+    border-color: var(--pin);
+  }
+  .trigger {
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--teal);
+    background: var(--teal-bg);
+    padding: 6px 9px;
+    border-radius: 8px;
+  }
+  .meta-list {
+    margin: 9px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 5px;
+    font-size: 12.8px;
+  }
+  .meta-list li {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .meta-k {
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 11.8px;
+  }
+  .meta-v {
+    color: var(--ink);
+  }
+  .unlock-box {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .unlock-box strong { color: var(--gold); }
+
+  .item-table {
+    margin-top: 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .item-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+  .item-name {
+    font-weight: 800;
+    font-size: 13.5px;
+    color: var(--gold);
+  }
+  .item-desc {
+    font-size: 12.8px;
+    color: var(--ink);
+  }
+  .footer {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .update-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="title-box">
+      <h1>♟️ 롤체 시즌19 족보 도우미 <span class="patch-badge">19.1b</span></h1>
+      <p class="subtitle">초반 기물·아이템만 찍으면 바로 갈 덱 & 해금 조건이 올라와요</p>
+    </div>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-btn active" data-tab="comps">🔥 1티어 덱 족보</button>
+    <button class="mode-btn" data-tab="items">🗡️ 초밥·재료별 추천</button>
+  </div>
+
+  <div id="tab-comps">
+    <div class="filter-section">
+      <div class="filter-label">
+        <span>지금 손에 뭐 떴어요? (하나만 눌러도 필터링)</span>
+        <button class="reset-link" id="resetFilter">전체 보기</button>
+      </div>
+      <div class="pills" id="filterPills">
+        <button class="pill active" data-filter="all">전체 (10)</button>
+        <button class="pill" data-filter="ap">🔮 AP(쇼진·보건)</button>
+        <button class="pill" data-filter="ad">⚔️ AD(대검·무대)</button>
+        <button class="pill" data-filter="as">🏹 공속(구인수)</button>
+        <button class="pill" data-filter="reroll">🎲 리롤 덱</button>
+        <button class="pill" data-filter="value">👑 8~9렙 밸류</button>
+      </div>
+    </div>
+
+    <div class="pinned-bar" id="pinnedBar">⭐ 이번 판 고정한 덱이 맨 위에 표시돼요</div>
+
+    <div class="deck-grid" id="deckGrid"></div>
+  </div>
+
+  <div id="tab-items" class="hidden">
+    <div class="item-table" id="itemTable"></div>
+  </div>
+
+  <div class="footer">
+    <div>시즌19 (19.1 / 19.1b) 기준 · 다음 패치(12/15 19.2) 때 갱신 가능</div>
+    <a class="update-btn" href="prompt:롤토체스 시즌19 최신 패치 기준으로 족보 도우미 업데이트해줘">🔄 최신 패치로 족보 업데이트 요청</a>
+  </div>
+</div>
+
+<script>
+const COMPS = [
+  {
+    id: 'ahri-value',
+    tier: 'S',
+    name: '안무가 아리 (AP 밸류)',
+    style: '8~9렙 밸류',
+    tags: ['ap', 'value'],
+    trigger: '초반 AP 템(쇼진·보건 재료) + 2-1 골드 증강일 때 1순위',
+    carry: '아리 (쇼진의 창 · 보석 건틀릿) / 멜 (공허 · 모렐로)',
+    front: '가렌 · 레오나 · 갈리오 · 크산테 (가고일 등 방템 → 가렌)',
+    tempo: 'K/DA 니코·조이로 버티다 4-2 8렙 리롤 → 2성 맞춘 뒤 9렙',
+    unlock: '스미치: 9레벨에서 고유 특성 제외 특성 9개 켜기 (8렙까진 바드·루시안 1성 대기)'
+  },
+  {
+    id: 'zeri-mundo',
+    tier: 'S',
+    name: '제리 · 문도 박사 (AD 밸류)',
+    style: '8~9렙 밸류',
+    tags: ['ad', 'value'],
+    trigger: 'AD 템(대검·무대 재료) 위주일 때 가장 무난한 1티어',
+    carry: '제리 (쇼진 + 무대 + 쇼진 or 레드) / 바이 (브루저 템)',
+    front: '문도 박사 2성 (1성일 땐 탱템을 2성 레오나·갈리오에 임시 장착)',
+    tempo: '쇼진 2개면 동덱전 우위 · 안정적으로 8~9렙 올려 밸류업',
+    unlock: '스미치: 9레벨 애니·세트 활용해 특성 9개(크립 라운드 활용), 안 열리면 렐 대체'
+  },
+  {
+    id: 'jazz-jhin',
+    tier: 'S',
+    name: '재즈 진 (클래식)',
+    style: '8렙 밸류',
+    tags: ['ad', 'ap', 'value'],
+    trigger: '초반에 레나타 · 나서스가 일찍 잡혔을 때',
+    carry: '진 + 스미치 / AP 템은 먼저 2성 뜬 멜 → 2성 블라디미르로 이동',
+    front: '쓰레쉬 · 블라디미르 · 나서스 · 크산테',
+    tempo: '전투·아이템 증강 챙기고 8레벨 천천히 리롤',
+    unlock: '쓰레쉬(클래식3 매료) · 블라디(8렙 앞 두 줄 1명만 배치) · 스미치(9렙 9특성)'
+  },
+  {
+    id: 'neeko-reroll',
+    tier: 'S',
+    name: '니코 리롤 (K/DA)',
+    style: '5~6렙 리롤',
+    tags: ['ap', 'reroll'],
+    trigger: '초반 니코·릴리아가 많이 붙거나 K/DA 증강 / 티모 조우자',
+    carry: '니코 (쇼진 · 보석 건틀릿) / 세라핀 (공허 · 모렐로)',
+    front: '릴리아 · 그라가스 · 에코/아무무 (뒤집개 뜨면 K/DA 15 노리기)',
+    tempo: '5렙 리롤로 니코·릴리아 3성 → 6렙 세라핀·그라가스 3성 (이블린 3성 X)',
+    unlock: '세라핀: 첫 공동 선택 전 상점 새로고침 4번 필수'
+  },
+  {
+    id: 'ziggs-reroll',
+    tier: 'S',
+    name: '직스 리롤 (하이퍼팝)',
+    style: '5~6렙 리롤',
+    tags: ['as', 'ap', 'reroll'],
+    trigger: '2성 직스가 초반에 일찍 떴을 때만! (안 뜨면 비추)',
+    carry: '직스 (구인수 + AP 템) / 세라핀 3성 또는 티모 2성',
+    front: '코부코 3성 · 룰루 3성 (5렙엔 스웨인보다 트리스타나로 열광 스택)',
+    tempo: '5렙 리롤로 직스·코부코 3성 → 6렙 남은 3성 마무리',
+    unlock: '코부코: 2성 직스에게 아이템 1개 장착 시 해금'
+  },
+  {
+    id: 'vayne-trickster',
+    tier: 'A',
+    name: '재주꾼 베인 (트페)',
+    style: '7~9렙',
+    tags: ['ad', 'as', 'value'],
+    trigger: '구인수·크라켄 재료 + 나르 스타트일 때 (덱 값 저렴)',
+    carry: '베인 (구인수·크라켄, 나르에 줬다 옮기기) / 트페 (치감 내장이라 치감템 X)',
+    front: '자크 · 요릭 · 브라움',
+    tempo: '7렙에 베인·자크 해금 후 8~9렙 파이크 추가',
+    unlock: '베인(7렙+별합 5) · 자크(3-7 전 비치팝/전쟁기계 5명) · 파이크(골드 85+ 종료)'
+  },
+  {
+    id: 'jinx-ionic',
+    tier: 'A',
+    name: 'IONIC SPARK 징크스',
+    style: '7~8렙 순방',
+    tags: ['as', 'value'],
+    trigger: '초반 유나라 + 공속(구인수) 템으로 편하게 순방 노릴 때',
+    carry: '징크스 (유나라에 구인수·공속 템 줬다가 7렙에 교체)',
+    front: '갈리오 · 레오나 · 문도 박사 + 스미치',
+    tempo: '단일 딜 위주라 후반 힘 빠짐 → 8레벨 4등 안 순방 목표',
+    unlock: '징크스(7렙 + IONIC/스타제조기 1명에 템 3개) · 스미치(9렙)'
+  },
+  {
+    id: 'viego-slayer',
+    tier: 'A',
+    name: '6학살자 비에고 리롤',
+    style: '7렙 리롤',
+    tags: ['ad', 'reroll'],
+    trigger: '2~3스테이지에 비에고가 여러 장 붙고 대검(AD)이 있을 때',
+    carry: '비에고 (무대 · 정손 · 밤끝) / 브라이어 (피바 · 거결 · 스테락)',
+    front: '아무무 (가고일 · 태불망 · 저녁갑주 — 이모키드 위해 옆 칸 비우기!)',
+    tempo: '4-1 7렙 리롤로 비에고·브라이어·아무무 2성 → 50골드 3성작 → 8렙 안무가 추가',
+    unlock: '7렙에 트페·미포 뜨면 잠깐 넣어 골드 수급 가능'
+  },
+  {
+    id: 'draven-reroll',
+    tier: 'A',
+    name: '드레이븐 리롤 (4재주꾼)',
+    style: '7렙 리롤',
+    tags: ['ad', 'as', 'reroll'],
+    trigger: '드레이븐이 초반에 여러 장 붙고 나르에 구인수 줄 수 있을 때',
+    carry: '드레이븐 (무대 · 라위/타격대 · 블루)',
+    front: '브라움 (가고일 · 워모그 · 크라운가드)',
+    tempo: '7렙 50골드 유지 리롤로 3성 → 8렙 4재주꾼 완성',
+    unlock: '트페·자크 등과 재주꾼 시너지 조합'
+  },
+  {
+    id: 'jax-reroll',
+    tier: 'A',
+    name: '잭스 리롤 (6경호대)',
+    style: '6렙 리롤',
+    tags: ['ap', 'ad', 'reroll'],
+    trigger: '잭스 · 나서스 · 레나타가 초반에 여러 장 붙었을 때',
+    carry: '잭스 (피바 · 거결 · 쇼진) / 레나타 (대천사 · 블루 · 총검)',
+    front: '나서스 (태불망 · 이온 · 정령의 형상)',
+    tempo: '3-2 6렙에서 2성 3인방 맞춘 뒤 50골드 3성작 → 8렙 6경호대, 9렙 바이(EDM)',
+    unlock: '해금 부담 없이 저코스트 기물 붙은 판에 바로 전환 가능'
+  }
+];
+
+const ITEMS_GUIDE = [
+  { item: '⚔️ B.F. 대검', desc: '쇼진의 창(아리·제리·잭스), 무한의 대검(제리·비에고·드레이븐), 피바라기(브라이어·잭스). AD·AP 양쪽 다 쓰는 1순위 재료' },
+  { item: '🏹 곡궁', desc: '구인수의 격노검(직스·베인·징크스·나르), 크라켄 학살자(베인), 공허의 지팡이(멜·세라핀). 리롤·공속 덱 핵심' },
+  { item: '🪄 쓸큰지', desc: '보석 건틀릿(아리·니코), 구인수, 모렐로노미콘(멜·세라핀), 대천사(레나타). AP 덱 메인 재료' },
+  { item: '💧 여신의 눈물', desc: '쇼진의 창(아리·제리), 푸른 파수꾼(드레이븐·레나타), 정의의 손길(비에고). 마나 순환 필수' },
+  { item: '🥊 연습용 장갑', desc: '보석 건틀릿, 무한의 대검, 정의의 손길, 스테락 등 메인 딜러 3신기 완성용' },
+  { item: '🛡️ 쇠사슬 조끼', desc: '가고일 돌갑옷(가렌·아무무·브라움), 밤의 끝자락(비에고), 태양불꽃 망토' },
+  { item: '🧥 음전자 망토', desc: '가고일 돌갑옷, 피바라기, 이온 충격기(나서스). 앞라인·브루저 유지력 핵심' },
+  { item: '❤️ 거인의 허리띠', desc: '워모그(브라움), 모렐로(멜·세라핀), 태양불꽃 망토, 스테락의 도전' }
+];
+
+let currentFilter = 'all';
+
+function isPinned(id) {
+  return localStorage.getItem('pin_' + id) === '1';
+}
+function togglePin(id) {
+  if (isPinned(id)) {
+    localStorage.removeItem('pin_' + id);
+  } else {
+    localStorage.setItem('pin_' + id, '1');
+  }
+  renderComps();
+}
+
+function renderComps() {
+  const grid = document.getElementById('deckGrid');
+  const pinnedBar = document.getElementById('pinnedBar');
+  let list = COMPS.filter(c => currentFilter === 'all' || c.tags.includes(currentFilter));
+  list.sort((a, b) => (isPinned(b.id) ? 1 : 0) - (isPinned(a.id) ? 1 : 0));
+
+  const anyPinned = COMPS.some(c => isPinned(c.id));
+  pinnedBar.classList.toggle('show', anyPinned);
+
+  grid.innerHTML = list.map(c => {
+    const pinned = isPinned(c.id);
+    return `
+      <div class="card ${pinned ? 'is-pinned' : ''}">
+        <div class="card-top">
+          <div class="card-title-row">
+            <span class="tier tier-${c.tier}">${c.tier}티어</span>
+            <span class="comp-name">${c.name}</span>
+            <span class="comp-style">${c.style}</span>
+          </div>
+          <button class="pin-btn ${pinned ? 'pinned' : ''}" data-pin="${c.id}">
+            ${pinned ? '⭐ 고정됨' : '☆ 고정'}
+          </button>
+        </div>
+        <div class="trigger">👉 ${c.trigger}</div>
+        <ul class="meta-list">
+          <li><span class="meta-k">핵심 캐리</span><span class="meta-v">${c.carry}</span></li>
+          <li><span class="meta-k">앞라인</span><span class="meta-v">${c.front}</span></li>
+          <li><span class="meta-k">운영법</span><span class="meta-v">${c.tempo}</span></li>
+        </ul>
+        <div class="unlock-box"><strong>해금/팁:</strong> ${c.unlock}</div>
+      </div>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-pin]').forEach(btn => {
+    btn.addEventListener('click', () => togglePin(btn.dataset.pin));
+  });
+}
+
+function renderItems() {
+  document.getElementById('itemTable').innerHTML = ITEMS_GUIDE.map(i => `
+    <div class="item-row">
+      <div class="item-name">${i.item}</div>
+      <div class="item-desc">${i.desc}</div>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    document.getElementById('tab-comps').classList.toggle('hidden', tab !== 'comps');
+    document.getElementById('tab-items').classList.toggle('hidden', tab !== 'items');
+  });
+});
+
+document.getElementById('filterPills').addEventListener('click', (e) => {
+  const pill = e.target.closest('.pill');
+  if (!pill) return;
+  currentFilter = pill.dataset.filter;
+  document.querySelectorAll('#filterPills .pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  renderComps();
+});
+
+document.getElementById('resetFilter').addEventListener('click', () => {
+  currentFilter = 'all';
+  document.querySelectorAll('#filterPills .pill').forEach(p => p.classList.toggle('active', p.dataset.filter === 'all'));
+  renderComps();
+});
+
+renderComps();
+renderItems();
+</script>
+</body>
+</html>
