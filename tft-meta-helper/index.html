@@ -471,7 +471,12 @@ function renderRoster() {
   const list = CHAMPS.filter(c => (costFilter === 'all' || c.c === Number(costFilter)) && (!q || c.n.includes(q)));
   const box = document.getElementById('champChips');
   if (!list.length) {
-    box.innerHTML = `<div class="empty-hint">'${q}' 이름의 기물이 없어요. 이름을 다시 확인해 주세요.</div>`;
+    const scope = costFilter === 'all' ? '' : ` · ${COST_LABEL[Number(costFilter)] || costFilter + '코'}`;
+    box.innerHTML = costFilter === 'all'
+      ? `<div class="empty-hint">'${q}' 이름의 기물이 없어요. 이름을 다시 확인해 주세요.</div>`
+      : `<div class="empty-hint">'${q}'에 맞는 기물이${scope}에는 없어요.<br><button class="reset-btn" id="clearCost" style="margin-top:8px;">전체 코스트에서 찾기</button></div>`;
+    const cb = document.getElementById('clearCost');
+    if (cb) cb.addEventListener('click', () => { costFilter = 'all'; renderCostPills(); renderRoster(); });
     return;
   }
   const groups = [];
