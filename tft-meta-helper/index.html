@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>마의연 브론즈 탈출 프로젝트</title>
+<meta name="description" content="시즌19(19.1b) 기물·재료템 찍으면 바로 나오는 최적 덱 방향 가이드">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마의연 브론즈 탈출 프로젝트">
+<meta property="og:title" content="마의연 브론즈 탈출 프로젝트">
+<meta property="og:description" content="시즌19(19.1b) 기물·재료템 찍으면 바로 나오는 최적 덱 방향 가이드">
+<meta property="og:url" content="https://jinyou1129-bit.github.io/tft-meta-helper/">
+<meta property="og:image" content="https://jinyou1129-bit.github.io/tft-meta-helper/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="942">
+<meta property="og:image:height" content="1530">
+<meta property="og:image:alt" content="마의연 브론즈 탈출 프로젝트 미리보기">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="마의연 브론즈 탈출 프로젝트">
+<meta name="twitter:description" content="시즌19(19.1b) 기물·재료템 찍으면 바로 나오는 최적 덱 방향 가이드">
+<meta name="twitter:image" content="https://jinyou1129-bit.github.io/tft-meta-helper/og-image.jpg">
 <style>
   :root {
     --bg: #f6f3eb;
@@ -446,9 +462,10 @@
   </div>
 
   <div class="mode-tabs">
-    <button class="mode-btn active" data-tab="pivot">🧭 내 덱 방향 찾기</button>
-    <button class="mode-btn" data-tab="comps">🔥 전체 1티어 족보</button>
-    <button class="mode-btn" data-tab="items">🗡️ 초밥·재료 추천</button>
+    <button class="mode-btn active" data-tab="pivot">🧭 방향</button>
+    <button class="mode-btn" data-tab="comps">🔥 족보</button>
+    <button class="mode-btn" data-tab="items">🗡️ 재료템</button>
+    <button class="mode-btn" data-tab="guide">⏱️ 해금·렙업</button>
   </div>
 
   <div id="tab-pivot">
@@ -492,6 +509,43 @@
 
   <div id="tab-items" class="hidden">
     <div class="item-table" id="itemTable"></div>
+  </div>
+
+  <div id="tab-guide" class="hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">⏱️ 라운드별 레벨업 · 리롤 골드 타이밍</span>
+      </div>
+      <ul class="meta-list">
+        <li><span class="meta-k">2-1 (4렙)</span><span class="meta-v">연승 노릴 때만 4렙업 · 약하면 50골드 이자 우선</span></li>
+        <li><span class="meta-k">2-5 (5렙)</span><span class="meta-v">자연 5렙업 (니코·직스 리롤덱은 5렙에서 멈춰서 리롤!)</span></li>
+        <li><span class="meta-k">3-2 (6렙)</span><span class="meta-v">대부분 여기서 6렙 (잭스 리롤은 6렙에서 2성 맞추고 3성작)</span></li>
+        <li><span class="meta-k">4-1 (7렙)</span><span class="meta-v">비에고·드레이븐·베인 등 7렙 리롤·해금 타이밍</span></li>
+        <li><span class="meta-k">4-2 (8렙)</span><span class="meta-v">아리·제리·진 밸류덱 핵심! 8렙 찍고 2성 바닥 리롤</span></li>
+        <li><span class="meta-k">5스테+</span><span class="meta-v">2성 다 붙고 체력 여유 있으면 9렙 찍고 스미치·파이크 투입</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">🔓 시즌19 해금 챔피언 9종 (눌러서 체크)</span>
+        <button class="reset-btn" id="clearUnlocks">체크 초기화</button>
+      </div>
+      <div class="item-table" id="unlockList" style="margin-top:6px;"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">♟️ 실수 막는 핵심 배치 5원칙</span>
+      </div>
+      <ul class="meta-list">
+        <li><span class="meta-k">아무무</span><span class="meta-v">이모키드 효과 받으려면 <strong>양옆 칸 꼭 비우기</strong> (비에고 덱 필수)</span></li>
+        <li><span class="meta-k">블라디</span><span class="meta-v">8렙에 <strong>앞 두 줄에 탱커 1명만</strong> 세워야 해금됨 (재즈 진 덱)</span></li>
+        <li><span class="meta-k">원거리</span><span class="meta-v">아리·제리·진·징크스는 맨 뒷줄 양쪽 구석, 옆에 약한 기물 1개 미끼 배치</span></li>
+        <li><span class="meta-k">가렌</span><span class="meta-v">체력 40% 이하 보호막·회복 시너지 → 가고일·방템 1순위 몰아주기</span></li>
+        <li><span class="meta-k">문도1성</span><span class="meta-v">문도 1성은 패시브 약함 → 2성 전까진 2성 레오나·갈리오에 탱템 임시 장착</span></li>
+      </ul>
+    </div>
   </div>
 
   <div class="footer">
@@ -683,6 +737,18 @@ const ITEMS_GUIDE = [
   { item: '❤️ 거인의 허리띠', desc: '워모그(브라움), 모렐로(멜·세라핀), 태양불꽃 망토, 스테락의 도전' }
 ];
 
+const UNLOCKS = [
+  { id: 'smitch', name: '스미치 (9렙)', cond: '9레벨에서 고유 특성 제외 서로 다른 특성 9개 활성화 (애니·세트/바드·루시안 임시 활용)' },
+  { id: 'seraphine', name: '세라핀', cond: '첫 공동 선택(2-4 초밥) 전에 상점 새로고침 4번 누르기 (니코 리롤 필수)' },
+  { id: 'kobuko', name: '코부코', cond: '2성 직스에게 아이템 1개 이상 장착 (직스 2성 안 뜨면 해금 불가)' },
+  { id: 'thresh', name: '쓰레쉬', cond: '클래식(3) 시너지로 적을 매료한 시간 채우기 (레나타·나서스 빌드업)' },
+  { id: 'vladimir', name: '블라디미르 (8렙)', cond: '8레벨에서 앞 두 줄에 챔피언을 딱 1명만 배치하고 전투' },
+  { id: 'vayne', name: '베인 (7렙)', cond: '7레벨 + 락·재주꾼 챔피언 별(성급) 합 5 이상' },
+  { id: 'zac', name: '자크 (7렙)', cond: '7레벨 + 서로 다른 비치 팝·전쟁기계 챔피언 5명 배치 (3-7 전 준비)' },
+  { id: 'jinx', name: '징크스 (7렙)', cond: '7레벨 + IONIC SPARK/스타 제조기 챔피언 1명에게 아이템 3개 장착' },
+  { id: 'pike', name: '파이크 (9렙)', cond: '전투 종료 시 보유 골드 85 이상 유지 (재주꾼 베인 9렙 마무리)' }
+];
+
 let currentFilter = 'all';
 
 function isSel(prefix, name) { return localStorage.getItem(prefix + name) === '1'; }
@@ -835,6 +901,25 @@ function renderItems() {
   `).join('');
 }
 
+function renderUnlocks() {
+  const box = document.getElementById('unlockList');
+  box.innerHTML = UNLOCKS.map(u => {
+    const done = isSel('unlock_', u.id);
+    return `
+      <div class="item-row" data-unlock="${u.id}" style="cursor:pointer;opacity:${done ? '0.62' : '1'};border-color:${done ? 'var(--teal)' : 'var(--border)'};">
+        <div class="item-name" style="color:${done ? 'var(--teal)' : 'var(--gold)'};">${done ? '✅ ' : '⬜ '}${u.name}</div>
+        <div class="item-desc">${u.cond}</div>
+      </div>
+    `;
+  }).join('');
+  box.querySelectorAll('[data-unlock]').forEach(row => {
+    row.addEventListener('click', () => {
+      toggleSel('unlock_', row.dataset.unlock);
+      renderUnlocks();
+    });
+  });
+}
+
 document.querySelectorAll('.mode-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
@@ -843,7 +928,13 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
     document.getElementById('tab-pivot').classList.toggle('hidden', tab !== 'pivot');
     document.getElementById('tab-comps').classList.toggle('hidden', tab !== 'comps');
     document.getElementById('tab-items').classList.toggle('hidden', tab !== 'items');
+    document.getElementById('tab-guide').classList.toggle('hidden', tab !== 'guide');
   });
+});
+
+document.getElementById('clearUnlocks').addEventListener('click', () => {
+  UNLOCKS.forEach(u => localStorage.removeItem('unlock_' + u.id));
+  renderUnlocks();
 });
 
 document.getElementById('clearPivot').addEventListener('click', () => {
@@ -872,6 +963,7 @@ renderPickers();
 renderPivot();
 renderComps();
 renderItems();
+renderUnlocks();
 </script>
 </body>
 </html>
